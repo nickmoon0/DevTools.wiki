@@ -14,7 +14,7 @@ To get up and running:
 4. Start creating your custom tools.
 
 👉 Check out the [How to Create a Tool](How-to-Create-a-Tool) guide to start building your own tools.  
-👉 Learn how tools are discovered and plugged in using [Dynamically Loaded Assemblies](Using-Dynamically-Loaded-Assemblies).
+👉 Learn how tools are discovered and plugged in using [Dynamically Loaded Assemblies](How-to-Dynamically-Load-Assemblies).
 
 ---
 
@@ -26,7 +26,7 @@ To get up and running:
 | [Creating Tasks](How-to-Create-a-Tool#creating-tasks)                   | Learn how to add executable methods (Tasks) to your tool.|
 | [Using ConfigParams](How-to-Create-a-Tool#creating-configparams)        | Make your tools configurable via the dashboard UI.       |
 | [Using Monitored Properties](How-to-Create-a-Tool#creating-monitored-properties) | Display live data from your tools in the UI.             |
-| [Dynamically Loaded Assemblies](Using-Dynamically-Loaded-Assemblies) | Understand how the dashboard discovers and loads tools.  |
+| [Dynamically Loaded Assemblies](How-to-Dynamically-Load-Assemblies) | Understand how the dashboard discovers and loads tools.  |
 
 ---
 
