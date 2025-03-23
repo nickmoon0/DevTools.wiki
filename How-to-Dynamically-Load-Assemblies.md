@@ -1,3 +1,5 @@
+# 🔗 Using Dynamically Loaded Assemblies
+
 The **DevToolsDashboard** application supports loading assemblies dynamically at runtime. This allows you to build and drop in new tools **without recompiling** the dashboard, making development fast, modular, and extensible.
 
 ---
