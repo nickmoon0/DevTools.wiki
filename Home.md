@@ -1,6 +1,6 @@
-# DevTools Dashboard Wiki
+# DevTools Wiki
 
-Welcome to the **DevTools Dashboard** documentation! This tool provides a dynamic WPF-based interface for loading and executing custom developer tools at runtime. Each tool is built as a class that inherits from `DevTools.Common.DevTool` and plugs seamlessly into the dashboard.
+Welcome to the **DevTools** documentation! This tool provides a dynamic WPF-based dashboard interface for loading and executing custom developer tools at runtime. Each tool is built as a class that inherits from `DevTools.Common.DevTool` and plugs seamlessly into the dashboard.
 
 ---
 
@@ -13,7 +13,8 @@ To get up and running:
 3. Launch the **DevToolsDashboard** project.
 4. Start creating your custom tools.
 
-👉 Check out the [How to Create a Tool](How-to-Create-a-Tool) guide to start building your own tools.
+👉 Check out the [How to Create a Tool](How-to-Create-a-Tool) guide to start building your own tools.  
+👉 Learn how tools are discovered and plugged in using [Dynamically Loaded Assemblies](Using-Dynamically-Loaded-Assemblies).
 
 ---
 
@@ -25,6 +26,7 @@ To get up and running:
 | [Creating Tasks](How-to-Create-a-Tool#creating-tasks)                   | Learn how to add executable methods (Tasks) to your tool.|
 | [Using ConfigParams](How-to-Create-a-Tool#creating-configparams)        | Make your tools configurable via the dashboard UI.       |
 | [Using Monitored Properties](How-to-Create-a-Tool#creating-monitored-properties) | Display live data from your tools in the UI.             |
+| [Dynamically Loaded Assemblies](Using-Dynamically-Loaded-Assemblies) | Understand how the dashboard discovers and loads tools.  |
 
 ---
 
