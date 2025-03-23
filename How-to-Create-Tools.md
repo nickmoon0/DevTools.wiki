@@ -11,7 +11,7 @@ To create a new tool that integrates with the DevToolsDashboard:
 
 4. *(Optional)* Override the `Description` property to provide additional details visible within DevToolsDashboard.
 
-### Example:
+### Example
 ```csharp
 public class ExampleTool : DevTool
 {
@@ -37,7 +37,7 @@ Tasks define executable actions within your tool. Any logs produced during task 
 
 3. *(Optional)* Provide a description parameter in the `[Task]` attribute to show a tooltip when hovering over the task button in the dashboard.
 
-### Example:
+### Example
 ```csharp
 [Task("This task executes a sample process.")]
 public void ExecuteSampleProcess()
@@ -61,7 +61,7 @@ public void ExecuteSampleProcess()
 
 4. *(Optional)* Provide a description to display a helpful tooltip when hovering over the parameter in the dashboard UI.
 
-### Example:
+### Example
 ```csharp
 [ConfigParam(Description = "The number of retries for the operation.", Options = ConfigParamOptions.Required)]
 public int RetryCount { get; set; }
@@ -79,7 +79,7 @@ Monitored properties display read-only values within the UI. Users cannot direct
 3. **Always** invoke `OnPropertyChanged(nameof(YourProperty))` when the property's value changes to ensure the UI updates accordingly.
     - You can invoke `OnPropertyChanged()` if you call it within the property's `set` modifier
 
-### Example:
+### Example
 ```csharp
 private int _currentProgress;
 
