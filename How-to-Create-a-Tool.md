@@ -1,43 +1,52 @@
-## Creating Tools
+# 🧰 Creating Tools in DevToolsDashboard
 
-To create a new tool that integrates with the DevToolsDashboard:
+This page explains how to create tools, tasks, and parameters that integrate with the **DevToolsDashboard**. Each tool is a class that inherits from `DevTool` and is automatically discovered at runtime when the application loads.
 
-1. **Create a new class** in the project `DevTools.Tools`.
-   - The class **must** have a constructor accepting a single parameter of type `ILogger`.
+---
+
+## 🛠️ Creating a Tool
+
+To create a new tool:
+
+1. **Create a class** in the `DevTools.Tools` project.
+   - The class **must** have a constructor that accepts an `ILogger`.
 
 2. **Inherit** from the abstract base class `DevTools.Common.DevTool`.
 
-3. **Override** the property `DisplayName` to set the name that will appear in the DevToolsDashboard.
+3. **Override** the `DisplayName` property — this value will appear in the dashboard UI.
 
-4. *(Optional)* Override the `Description` property to provide additional details visible within DevToolsDashboard.
+4. *(Optional)* Override the `Description` property to provide extra context in the dashboard.
 
-### Example
+### 📦 Example
+
 ```csharp
 public class ExampleTool : DevTool
 {
-    public ExampleTool(ILogger logger) : base(logger)
-    {
-    }
+    public ExampleTool(ILogger logger) : base(logger) { }
 
     public override string DisplayName => "Example Tool";
 
     public override string Description => "This tool demonstrates basic usage.";
 }
 ```
+
 ---
 
-## Creating Tasks
+## ⚙️ Creating Tasks
 
-Tasks define executable actions within your tool. Any logs produced during task execution are automatically displayed within the tool's view in the dashboard.
+**Tasks** are methods users can execute from the dashboard UI. Any logs you write during task execution will be shown in the tool’s output view.
 
-1. **Create a public method** within your tool class.
-   - The method's name will appear as the task name within DevToolsDashboard.
+To define a task:
 
-2. Mark the method with the `[Task]` attribute (`DevTools.Common.Attributes`).
+1. **Create a public method** in your tool class.
+   - The method name will be used as the task label in the UI.
 
-3. *(Optional)* Provide a description parameter in the `[Task]` attribute to show a tooltip when hovering over the task button in the dashboard.
+2. Add the `[Task]` attribute (`DevTools.Common.Attributes`).
 
-### Example
+3. *(Optional)* Provide a description via the `Task` attribute to show a tooltip on hover.
+
+### ⚡ Example
+
 ```csharp
 [Task("This task executes a sample process.")]
 public void ExecuteSampleProcess()
@@ -49,37 +58,45 @@ public void ExecuteSampleProcess()
 
 ---
 
-## Creating ConfigParams
+## 🧩 Creating ConfigParams
 
-`ConfigParam` attributes allow your tool to accept user-provided input via the DevToolsDashboard UI.
+Use `ConfigParam` properties to collect user input from the dashboard UI before tasks run.
 
-1. **Define a public property** with both `get` and `set` modifiers.
+To define a ConfigParam:
 
-2. Decorate the property with the `[ConfigParam]` attribute.
+1. **Create a public property** with `get` and `set`.
 
-3. *(Optional)* Specify configuration options by providing a `ConfigParamOptions` instance to control input behavior.
+2. Add the `[ConfigParam]` attribute.
 
-4. *(Optional)* Provide a description to display a helpful tooltip when hovering over the parameter in the dashboard UI.
+3. *(Optional)* Use `ConfigParamOptions` to enforce behavior like required input.
 
-### Example
+4. *(Optional)* Add a description for a helpful tooltip in the UI.
+
+### 📝 Example
+
 ```csharp
-[ConfigParam(Description = "The number of retries for the operation.", Options = ConfigParamOptions.Required)]
+[ConfigParam(
+    Description = "The number of retries for the operation.",
+    Options = ConfigParamOptions.Required)]
 public int RetryCount { get; set; }
 ```
+
 ---
 
-## Creating Monitored Properties
+## 🔍 Creating Monitored Properties
 
-Monitored properties display read-only values within the UI. Users cannot directly modify these values.
+**Monitored properties** are read-only values shown in the dashboard. Use them to surface status, counters, or other live info.
+
+To define a monitored property:
 
 1. **Create a public property** with at least a `get` accessor.
 
-2. Add the `[Monitored]` attribute (`DevTools.Common.Attributes`) to the property.
+2. Decorate it with `[Monitored]` from `DevTools.Common.Attributes`.
 
-3. **Always** invoke `OnPropertyChanged(nameof(YourProperty))` when the property's value changes to ensure the UI updates accordingly.
-    - You can invoke `OnPropertyChanged()` if you call it within the property's `set` modifier
+3. Call `OnPropertyChanged()` or `OnPropertyChanged(nameof(Property))` whenever the value changes to update the UI.
 
-### Example
+### 🧪 Example
+
 ```csharp
 private int _currentProgress;
 
@@ -92,7 +109,7 @@ public int CurrentProgress
         if (_currentProgress != value)
         {
             _currentProgress = value;
-            OnPropertyChanged();
+            OnPropertyChanged(); // Automatically uses the property name
         }
     }
 }
@@ -104,6 +121,11 @@ public int Count { get; set; }
 public void SetName()
 {
     Count += 1;
-    OnPropertyChanged(nameof(Count));
+    OnPropertyChanged(nameof(Count)); // Explicit update
 }
 ```
+
+---
+
+Need to plug in your tool at runtime?  
+👉 [Learn about Dynamically Loaded Assemblies](Using-Dynamically-Loaded-Assemblies)
