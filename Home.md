@@ -21,10 +21,10 @@ To get up and running:
 
 | Topic                           | Description                                               |
 |--------------------------------|-----------------------------------------------------------|
-| [How to Create a Tool](How-to-Create-a-Tool)       | Step-by-step guide to implementing your own DevTool.     |
-| [Creating Tasks](Creating-Tasks)                   | Learn how to add executable methods (Tasks) to your tool.|
-| [Using ConfigParams](Creating-ConfigParams)        | Make your tools configurable via the dashboard UI.       |
-| [Using Monitored Properties](Creating-Monitored-Properties) | Display live data from your tools in the UI.             |
+| [How to Create a Tool](How-to-Create-a-Tool#creating-tools)       | Step-by-step guide to implementing your own DevTool.     |
+| [Creating Tasks](How-to-Create-a-Tool#creating-tasks)                   | Learn how to add executable methods (Tasks) to your tool.|
+| [Using ConfigParams](How-to-Create-a-Tool#creating-configparams)        | Make your tools configurable via the dashboard UI.       |
+| [Using Monitored Properties](How-to-Create-a-Tool#creating-monitored-properties) | Display live data from your tools in the UI.             |
 
 ---
 
