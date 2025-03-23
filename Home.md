@@ -1,0 +1,42 @@
+# DevTools Dashboard Wiki
+
+Welcome to the **DevTools Dashboard** documentation! This tool provides a dynamic WPF-based interface for loading and executing custom developer tools at runtime. Each tool is built as a class that inherits from `DevTools.Common.DevTool` and plugs seamlessly into the dashboard.
+
+---
+
+## 🚀 Getting Started
+
+To get up and running:
+
+1. Clone the repository.
+2. Build the solution using .NET 8 or .NET 9.
+3. Launch the **DevToolsDashboard** project.
+4. Start creating your custom tools.
+
+👉 Check out the [How to Create a Tool](How-to-Create-a-Tool) guide to start building your own tools.
+
+---
+
+## 📚 Documentation
+
+| Topic                           | Description                                               |
+|--------------------------------|-----------------------------------------------------------|
+| [How to Create a Tool](How-to-Create-a-Tool)       | Step-by-step guide to implementing your own DevTool.     |
+| [Creating Tasks](Creating-Tasks)                   | Learn how to add executable methods (Tasks) to your tool.|
+| [Using ConfigParams](Creating-ConfigParams)        | Make your tools configurable via the dashboard UI.       |
+| [Using Monitored Properties](Creating-Monitored-Properties) | Display live data from your tools in the UI.             |
+
+---
+
+## 🧩 Project Structure
+
+- `DevToolsDashboard`: WPF GUI host for running tools.
+- `DevTools.Common`: Shared contracts, attributes, and base classes.
+- `DevTools.Tools`: Custom tools go here! Each tool must inherit from `DevTool`.
+
+---
+
+## 📦 Requirements
+
+- .NET 8 or .NET 9 SDK is required  
+  [Download .NET 8](https://dotnet.microsoft.com/en-us/download/dotnet/8.0) | [Download .NET 9](https://dotnet.microsoft.com/en-us/download/dotnet/9.0)
